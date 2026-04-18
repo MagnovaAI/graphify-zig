@@ -1,5 +1,5 @@
 .{
-    .name = "graphify",
+    .name = .graphify,
     .version = "1.0.0",
     .minimum_zig_version = "0.15.2",
     .dependencies = .{},
@@ -9,4 +9,5 @@
         "src",
         "tests",
     },
+    .fingerprint = 0x5d6ba103cfa2ab7b,
 }
