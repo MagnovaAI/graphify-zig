@@ -1,11 +1,11 @@
 const std = @import("std");
-const ignore_module = @import("ignore.zig");
+const ignore_module = @import("ignore");
 const IgnoreRules = ignore_module.IgnoreRules;
 const Allocator = std.mem.Allocator;
 
 test "IgnoreRules initialization" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try std.testing.expectEqual(@as(usize, 0), rules.patterns.items.len);
@@ -13,7 +13,7 @@ test "IgnoreRules initialization" {
 
 test "IgnoreRules add pattern" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "*.zig-cache");
@@ -22,7 +22,7 @@ test "IgnoreRules add pattern" {
 
 test "IgnoreRules shouldIgnore basic pattern" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "zig-cache");
@@ -33,7 +33,7 @@ test "IgnoreRules shouldIgnore basic pattern" {
 
 test "IgnoreRules wildcard pattern" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "*.pyc");
@@ -44,7 +44,7 @@ test "IgnoreRules wildcard pattern" {
 
 test "IgnoreRules directory pattern" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "node_modules/");
@@ -55,7 +55,7 @@ test "IgnoreRules directory pattern" {
 
 test "IgnoreRules multiple patterns" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "*.zig-cache");
@@ -70,7 +70,7 @@ test "IgnoreRules multiple patterns" {
 
 test "IgnoreRules empty string pattern" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "");
@@ -81,7 +81,7 @@ test "IgnoreRules empty string pattern" {
 
 test "IgnoreRules complex pattern" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "build/");
@@ -94,7 +94,7 @@ test "IgnoreRules complex pattern" {
 
 test "IgnoreRules deinit cleanup" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
 
     try rules.addPattern(allocator, "*.zig-cache");
     try rules.addPattern(allocator, "node_modules/");
@@ -107,7 +107,7 @@ test "IgnoreRules deinit cleanup" {
 
 test "IgnoreRules handles special characters" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "#*");
@@ -118,7 +118,7 @@ test "IgnoreRules handles special characters" {
 
 test "IgnoreRules case sensitivity" {
     const allocator = std.testing.allocator;
-    var rules = try IgnoreRules.init(allocator);
+    var rules = IgnoreRules.init();
     defer rules.deinit(allocator);
 
     try rules.addPattern(allocator, "*.ZIG");

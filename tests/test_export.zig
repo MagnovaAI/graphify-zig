@@ -1,13 +1,13 @@
 const std = @import("std");
-const graph_module = @import("graph.zig");
+const graph_module = @import("graph");
 const Graph = graph_module.Graph;
 const Node = graph_module.Node;
 const Edge = graph_module.Edge;
-const export_module = @import("export.zig");
+const export_module = @import("export_module");
 const export_json = export_module.export_json;
-const html_export_module = @import("html_export.zig");
+const html_export_module = @import("html_export");
 const exportHtml = html_export_module.exportHtml;
-const analyze_module = @import("analyze.zig");
+const analyze_module = @import("analyze");
 const analyze = analyze_module.analyze;
 const Allocator = std.mem.Allocator;
 

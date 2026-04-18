@@ -1,5 +1,5 @@
 const std = @import("std");
-const multilang = @import("multilang.zig");
+const multilang = @import("multilang");
 const Allocator = std.mem.Allocator;
 
 test "detectLanguage identifies Zig files" {

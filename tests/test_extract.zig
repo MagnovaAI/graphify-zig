@@ -1,5 +1,5 @@
 const std = @import("std");
-const extract = @import("extract.zig");
+const extract = @import("extract");
 const Allocator = std.mem.Allocator;
 
 test "makeId strips dots and underscores" {

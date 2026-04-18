@@ -1,5 +1,5 @@
 const std = @import("std");
-const graph_module = @import("graph.zig");
+const graph_module = @import("graph");
 const Edge = graph_module.Edge;
 const Allocator = std.mem.Allocator;
 

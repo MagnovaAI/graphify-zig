@@ -1,5 +1,5 @@
 const std = @import("std");
-const cli = @import("cli.zig");
+const cli = @import("cli");
 const Allocator = std.mem.Allocator;
 
 test "CliArgs initialization" {

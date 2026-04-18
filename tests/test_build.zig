@@ -1,11 +1,11 @@
 const std = @import("std");
-const graph_module = @import("graph.zig");
+const graph_module = @import("graph");
 const Graph = graph_module.Graph;
 const Node = graph_module.Node;
 const Edge = graph_module.Edge;
-const extract_module = @import("extract.zig");
+const extract_module = @import("extract");
 const extract = extract_module.extractZigFile;
-const build_graph = @import("build.zig").build_graph;
+const build_graph = @import("build").build_graph;
 const Allocator = std.mem.Allocator;
 
 test "build_graph from empty extractions" {

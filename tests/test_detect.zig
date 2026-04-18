@@ -1,5 +1,5 @@
 const std = @import("std");
-const detect = @import("detect.zig");
+const detect = @import("detect");
 const Allocator = std.mem.Allocator;
 const fs = std.fs;
 

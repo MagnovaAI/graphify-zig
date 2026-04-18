@@ -21,5 +21,5 @@ test "Pipeline error handling" {
     };
     
     defer allocator.free(result);
-    try std.testing.expect(false, "Should have failed");
+    try std.testing.expect(false);
 }

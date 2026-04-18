@@ -1,10 +1,10 @@
 const std = @import("std");
-const report_module = @import("report.zig");
-const graph_module = @import("graph.zig");
+const report_module = @import("report");
+const graph_module = @import("graph");
 const Graph = graph_module.Graph;
 const Node = graph_module.Node;
 const Edge = graph_module.Edge;
-const analyze_module = @import("analyze.zig");
+const analyze_module = @import("analyze");
 const analyze = analyze_module.analyze;
 const Allocator = std.mem.Allocator;
 

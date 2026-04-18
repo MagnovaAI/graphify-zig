@@ -1,5 +1,5 @@
 const std = @import("std");
-const cache_module = @import("cache.zig");
+const cache_module = @import("cache");
 const Allocator = std.mem.Allocator;
 
 test "Cache initialization" {

@@ -1,5 +1,5 @@
 const std = @import("std");
-const graph_module = @import("graph.zig");
+const graph_module = @import("graph");
 const Graph = graph_module.Graph;
 const Node = graph_module.Node;
 const Edge = graph_module.Edge;

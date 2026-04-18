@@ -1,5 +1,5 @@
 const std = @import("std");
-const ingest_module = @import("ingest.zig");
+const ingest_module = @import("ingest");
 const Allocator = std.mem.Allocator;
 
 test "IngestOptions default values" {
